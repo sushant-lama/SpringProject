@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>My Profile</h1>
+</header>
+<div class="container">
+
+    <div th:if="${successMsg}" class="message success" th:text="${successMsg}"></div>
+    <div th:if="${errorMsg}" class="message error" th:text="${errorMsg}"></div>
+
+    <p><strong>Name:</strong> <span th:text="${user.firstName} + ' ' + ${user.lastName}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+
+    <a th:href="@{/customer/profile/edit}">Edit Profile</a>
+</div>
+</body>
+</html>

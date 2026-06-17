@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders</title>
+    <link rel="stylesheet" th:href="@{/css/CustomerDashboard.css}">
+
+</head>
+<body>
+    <!-- Orders Grid -->
+    <div class="orders-grid" id="ordersGrid">
+        <div th:if="${#lists.isEmpty(orders)}" class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h3>No Orders Yet</h3>
+            <p>You haven't placed any orders yet. Start shopping to see your orders here!</p>
+            <a href="/plants" class="btn btn-primary" style="margin-top: 20px;">🌱 Shop Now</a>
+        </div>
+
+        <div th:each="order : ${orders}" class="order-card">
+            <div class="order-header">
+                <div class="order-info">
+                    <h3 th:text="${order.orderId}">ORD123456789</h3>
+                    <div class="order-date" th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy HH:mm')}">Jan 15, 2024 10:30 AM</div>
+                </div>
+                <span class="status-badge">
+                    PENDING
+                </span>
+            </div>
+
+            <div class="order-items">
+                <h4>Items:</h4>
+                <div class="items-preview">
+                    <span th:each="item : ${order.orderItems}" 
+                          class="item-tag" 
+                          th:text="${item.plantName + ' x' + item.quantity}">
+                        Monstera x2
+                    </span>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <div class="order-total" th:text="'Total: Rs ' + ${order.total}">Total: Rs 2500</div>
+                <div class="order-actions">
+                    <a th:href="@{'/admin/dashboard/viewDetails/' + ${order.orderId}}" class="btn btn-primary">View Details</a>
+                    <button 
+                            class="btn btn-outline" 
+                            >
+                        Cancel
+                    </button>
+                    <!-- <a href="/orders/track" class="btn btn-secondary">Track</a> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

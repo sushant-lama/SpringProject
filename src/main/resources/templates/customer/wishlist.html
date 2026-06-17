@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Wishlist</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>My Wishlist</h1>
+</header>
+<div class="container">
+
+    <div th:if="${successMsg}" class="message success" th:text="${successMsg}"></div>
+    <div th:if="${errorMsg}" class="message error" th:text="${errorMsg}"></div>
+
+    <table>
+        <thead>
+            <tr><th>Plant</th><th>Added</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${wishlistItems}">
+                <td th:text="${item.plant.name}"></td>
+                <td th:text="${#temporals.format(item.addedDate, 'yyyy-MM-dd HH:mm')}"></td>
+                <td>
+                    <form th:action="@{/customer/wishlist/remove}" method="post">
+                        <input type="hidden" name="wishlistItemId" th:value="${item.id}">
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

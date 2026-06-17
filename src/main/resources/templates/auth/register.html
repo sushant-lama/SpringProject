@@ -1,0 +1,363 @@
+<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Quick Plants</title>
+
+        <link rel="stylesheet" th:href="@{/css/register.css}">
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    
+        <!-- Google fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,   700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+
+        <style>
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .form-control.success {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+        
+        .strength-weak { color: #dc3545; }
+        .strength-medium { color: #ffc107; }
+        .strength-strong { color: #198754; }
+        
+        .checkbox-error {
+            border: 1px solid #dc3545;
+            border-radius: 4px;
+            padding: 5px;
+        }
+    </style>
+      </head>
+      <body>
+    
+        <div class="container">
+            <!-- Error Messages -->
+            <div th:if="${errorMsg}" class="alert alert-error" th:text="${errorMsg}"></div>
+            <div th:if="${msg}" class="alert alert-success" th:text="${msg}"></div>
+            <div th:if="${successMsg}" class="alert alert-success" th:text="${successMsg}"></div>
+
+            <div class="row">
+                <div class="col-lg-6">
+    
+                    <h1 style="color:#62E21D; font-size:60px; font-weight: 700; margin-top: 0px; text-align: center;">
+                        Create Account
+                    </h1>
+    
+                    <div style="margin-top: 30px; text-align: center;">
+                        <a href="#">
+                          <i class="fa-brands fa-facebook fa-2x" style="margin-inline:20px"></i>
+                        </a>
+                        <a href="#">
+                          <i class="fa-brands fa-x-twitter fa-2x" style="margin-inline:20px"></i>
+                        </a>
+                        <a href="#">
+                          <i class="fa-brands fa-google fa-2x" style="margin-inline:20px"></i>
+                        </a>
+                        <a href="#">
+                          <i class="fa-brands fa-instagram fa-2x" style="margin-inline:20px"></i>
+                        </a>
+                    </div>
+    
+                    <div style="text-align: center;">
+                      <p class="paragraph" style="margin-top: 30px; font-weight: 500; font-size: 16px;">
+                          or
+                      </p>
+                  </div>
+                    <form method="post" action="/register" id="registrationForm" novalidate>
+            <div>
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="text" class="form-control" name="firstName" id="firstName" placeholder="First Name" style="width: 490px; height: 50px; background-color: #B9B4B4;">
+                    <div class="error-message" id="firstNameError">First name is required and must be at least 2 characters long.</div>
+                </div>
+                
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="text" class="form-control" name="lastName" id="lastName" placeholder="Last Name" style="width: 490px; height: 50px; background-color: #B9B4B4;">
+                    <div class="error-message" id="lastNameError">Last name is required and must be at least 2 characters long.</div>
+                </div>
+                
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="text" class="form-control" name="username" id="username" placeholder="Username" style="width: 490px; height: 50px; background-color: #B9B4B4;">
+                    <div class="error-message" id="usernameError">Username must be 3-20 characters long and contain only letters, numbers, and underscores.</div>
+                </div>
+                
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="email" class="form-control" name="email" id="email" placeholder="Email" style="width: 490px; height: 50px; background-color: #B9B4B4;"> 
+                    <div class="error-message" id="emailError">Please enter a valid email address.</div>
+                </div>
+                
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="text" class="form-control" name="phone" id="phone" placeholder="Phone number" style="width: 490px; height: 50px; background-color: #B9B4B4;"> 
+                    <!-- <div class="error-message" id="emailError">Please enter a valid email address.</div> -->
+                </div>
+
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="password" class="form-control" name="password" id="password" placeholder="Password" style="width: 490px; height: 50px; background-color: #B9B4B4;">
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="error-message" id="passwordError">Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character.</div>
+                </div>
+                
+                <div class="mb-3 d-flex justify-content-center flex-column align-items-center" style="margin-top: 30px;">
+                    <input type="password" class="form-control" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" style="width: 490px; height: 50px; background-color: #B9B4B4;">
+                    <div class="error-message" id="confirmPasswordError">Passwords do not match.</div>
+                </div>
+            </div>
+
+            <div class="mb-3 form-check d-flex justify-content-center flex-column align-items-center" style="margin-top: 50px;">
+                <div class="d-flex align-items-center">
+                    <input type="checkbox" class="form-check-input" id="termsCheckbox" name="terms">
+                    <p style="margin-left: 10px; margin-bottom: 0;">I agree to the</p>
+                    <a href="#" style="color: red; font-size: 18px; font-weight: 500; margin-left: 7px;">Terms and Conditions</a>
+                </div>
+                <div class="error-message" id="termsError">You must agree to the terms and conditions.</div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn-primary" type="submit">Register</button>
+            </div>
+        </form>
+                      <!-- <button type="button" class="btn btn-primary">Primary</button> -->
+                </div>
+    
+    
+                <div class="col-lg-6">
+                    <img src="images/3175659 1.png" alt="image" style="margin-top: 60px; height: 555px;">
+                </div>
+            </div>
+        </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const fields = {
+                firstName: document.getElementById('firstName'),
+                lastName: document.getElementById('lastName'),
+                username: document.getElementById('username'),
+                email: document.getElementById('email'),
+                password: document.getElementById('password'),
+                confirmPassword: document.getElementById('confirmPassword'),
+                terms: document.getElementById('termsCheckbox')
+            };
+
+            // Validation rules
+            const validationRules = {
+                firstName: {
+                    required: true,
+                    minLength: 2,
+                    pattern: /^[a-zA-Z\s]+$/,
+                    message: 'First name is required and must contain only letters (minimum 2 characters).'
+                },
+                lastName: {
+                    required: true,
+                    minLength: 2,
+                    pattern: /^[a-zA-Z\s]+$/,
+                    message: 'Last name is required and must contain only letters (minimum 2 characters).'
+                },
+                username: {
+                    required: true,
+                    minLength: 3,
+                    maxLength: 20,
+                    pattern: /^[a-zA-Z0-9_]+$/,
+                    message: 'Username must be 3-20 characters long and contain only letters, numbers, and underscores.'
+                },
+                email: {
+                    required: true,
+                    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: 'Please enter a valid email address.'
+                },
+                password: {
+                    required: true,
+                    minLength: 8,
+                    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
+                    message: 'Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character.'
+                }
+            };
+
+            // Validate individual field
+            function validateField(fieldName, value) {
+                const rules = validationRules[fieldName];
+                if (!rules) return true;
+
+                // Check required
+                if (rules.required && (!value || value.trim() === '')) {
+                    return false;
+                }
+
+                // Check minimum length
+                if (rules.minLength && value.length < rules.minLength) {
+                    return false;
+                }
+
+                // Check maximum length
+                if (rules.maxLength && value.length > rules.maxLength) {
+                    return false;
+                }
+
+                // Check pattern
+                if (rules.pattern && !rules.pattern.test(value)) {
+                    return false;
+                }
+
+                return true;
+            }
+
+            // Show/hide error message
+            function showError(fieldName, show = true) {
+                const errorElement = document.getElementById(fieldName + 'Error');
+                const fieldElement = fields[fieldName];
+                
+                if (show) {
+                    errorElement.style.display = 'block';
+                    fieldElement.classList.add('error');
+                    fieldElement.classList.remove('success');
+                } else {
+                    errorElement.style.display = 'none';
+                    fieldElement.classList.remove('error');
+                    fieldElement.classList.add('success');
+                }
+            }
+
+            // Password strength checker
+            function checkPasswordStrength(password) {
+                const strengthElement = document.getElementById('passwordStrength');
+                let strength = 0;
+                let message = '';
+
+                if (password.length >= 8) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/\d/.test(password)) strength++;
+                if (/[@$!%*?&]/.test(password)) strength++;
+
+                switch (strength) {
+                    case 0:
+                    case 1:
+                    case 2:
+                        message = 'Weak password';
+                        strengthElement.className = 'password-strength strength-weak';
+                        break;
+                    case 3:
+                    case 4:
+                        message = 'Medium password';
+                        strengthElement.className = 'password-strength strength-medium';
+                        break;
+                    case 5:
+                        message = 'Strong password';
+                        strengthElement.className = 'password-strength strength-strong';
+                        break;
+                }
+
+                strengthElement.textContent = password ? message : '';
+            }
+
+            // Real-time validation for all fields
+            Object.keys(fields).forEach(fieldName => {
+                if (fieldName === 'terms') return; // Skip checkbox for now
+                
+                fields[fieldName].addEventListener('blur', function() {
+                    const isValid = validateField(fieldName, this.value);
+                    showError(fieldName, !isValid);
+                });
+
+                fields[fieldName].addEventListener('input', function() {
+                    // Clear error on input
+                    if (this.classList.contains('error')) {
+                        const isValid = validateField(fieldName, this.value);
+                        if (isValid) {
+                            showError(fieldName, false);
+                        }
+                    }
+                });
+            });
+
+            // Password strength checking
+            fields.password.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+
+            // Confirm password validation
+            fields.confirmPassword.addEventListener('input', function() {
+                const passwordValue = fields.password.value;
+                const confirmValue = this.value;
+                
+                if (confirmValue && passwordValue !== confirmValue) {
+                    showError('confirmPassword', true);
+                } else if (confirmValue) {
+                    showError('confirmPassword', false);
+                }
+            });
+
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                let isFormValid = true;
+
+                // Validate all fields
+                Object.keys(validationRules).forEach(fieldName => {
+                    const isValid = validateField(fieldName, fields[fieldName].value);
+                    if (!isValid) {
+                        showError(fieldName, true);
+                        isFormValid = false;
+                    }
+                });
+
+                // Validate confirm password
+                if (fields.password.value !== fields.confirmPassword.value) {
+                    showError('confirmPassword', true);
+                    isFormValid = false;
+                }
+
+                // Validate terms checkbox
+                if (!fields.terms.checked) {
+                    document.getElementById('termsError').style.display = 'block';
+                    isFormValid = false;
+                } else {
+                    document.getElementById('termsError').style.display = 'none';
+                }
+
+                // Prevent submission if invalid
+                if (!isFormValid) {
+                    e.preventDefault();
+                    
+                    // Scroll to first error
+                    const firstError = document.querySelector('.form-control.error');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstError.focus();
+                    }
+                }
+            });
+
+            // Terms checkbox validation
+            fields.terms.addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('termsError').style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+        <script src="https://kit.fontawesome.com/3b1d275a96.js" crossorigin="anonymous"></script>
+      </body>
+    </html>

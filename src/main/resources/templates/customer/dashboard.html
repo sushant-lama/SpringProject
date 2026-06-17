@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/CustomerDashboard.css}">
+</head>
+<body>
+<header>
+    <h1>Welcome, <span th:text="${user.firstName} + ' ' + ${user.lastName}"></span></h1>
+</header>
+<div class="container">
+
+    <!-- Flash messages -->
+    <div th:if="${successMsg}" class="message success" th:text="${successMsg}"></div>
+    <div th:if="${errorMsg}" class="message error" th:text="${errorMsg}"></div>
+
+    <!-- <h2>Dashboard</h2>
+    <p>Recent Orders: <span th:text="${recentOrdersCount}"></span></p> -->
+    <!-- <p>Wishlist Items: <span th:text="${wishlistCount}"></span></p> -->
+
+     <div class="container">
+        <div class="header">
+            <h1>📦 My Orders</h1>
+            <p>Track and manage your plant orders</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${recentOrdersCount ?: 0}">0</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            <!-- <div class="stat-card">
+                <div class="stat-number" th:text="'Rs ' + ${totalSpent ?: 0}">Rs 0</div>
+                <div class="stat-label">Total Spent</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeOrders">0</div>
+                <div class="stat-label">Active Orders</div>
+            </div> -->
+        </div>
+
+        <div class="content">
+            <!-- Actions Bar -->
+            <!-- <div class="actions-bar">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search orders...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-status="all">All Orders</button>
+                    <button class="filter-btn" data-status="PENDING">Pending</button>
+                    <button class="filter-btn" data-status="CONFIRMED">Confirmed</button>
+                    <button class="filter-btn" data-status="SHIPPED">Shipped</button>
+                    <button class="filter-btn" data-status="DELIVERED">Delivered</button>
+                </div>
+            </div> -->
+
+            <!-- Orders Grid -->
+            <div class="orders-grid" id="ordersGrid">
+                <div th:if="${#lists.isEmpty(orders)}" class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h3>No Orders Yet</h3>
+                    <p>You haven't placed any orders yet. Start shopping to see your orders here!</p>
+                    <a href="/plants" class="btn btn-primary" style="margin-top: 20px;">🌱 Shop Now</a>
+                </div>
+
+                <div th:each="order : ${orders}" class="order-card">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3 th:text="${order.orderId}">ORD123456789</h3>
+                            <div class="order-date" th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy HH:mm')}">Jan 15, 2024 10:30 AM</div>
+                        </div>
+                        <span class="status-badge">
+                            PENDING
+                        </span>
+                    </div>
+
+                    <div class="order-items">
+                        <h4>Items:</h4>
+                        <div class="items-preview">
+                            <span th:each="item : ${order.orderItems}" 
+                                  class="item-tag" 
+                                  th:text="${item.plantName + ' x' + item.quantity}">
+                                Monstera x2
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="order-footer">
+                        <div class="order-total" th:text="'Total: Rs ' + ${order.total}">Total: Rs 2500</div>
+                        <div class="order-actions">
+                            <a th:href="@{'/customer/dashboard/viewDetails/' + ${order.orderId}}" class="btn btn-primary">View Details</a>
+                            <button 
+                                    class="btn btn-outline" 
+                                    >
+                                Cancel
+                            </button>
+                            <!-- <a href="/orders/track" class="btn btn-secondary">Track</a> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateActiveOrdersCount();
+            setupFilters();
+            setupSearch();
+        });
+
+        function updateActiveOrdersCount() {
+            const activeStatuses = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED'];
+            const orderCards = document.querySelectorAll('.order-card');
+            let activeCount = 0;
+            
+            orderCards.forEach(card => {
+                const status = card.dataset.status;
+                if (activeStatuses.includes(status)) {
+                    activeCount++;
+                }
+            });
+            
+            document.getElementById('activeOrders').textContent = activeCount;
+        }
+
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const orderCards = document.querySelectorAll('.order-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filterStatus = button.dataset.status;
+                    
+                    // Filter orders
+                    orderCards.forEach(card => {
+                        if (filterStatus === 'all' || card.dataset.status === filterStatus) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const orderCards = document.querySelectorAll('.order-card');
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+
+                orderCards.forEach(card => {
+                    const orderId = card.querySelector('h3').textContent.toLowerCase();
+                    const items = Array.from(card.querySelectorAll('.item-tag'))
+                                      .map(item => item.textContent.toLowerCase())
+                                      .join(' ');
+                    
+                    if (orderId.includes(searchTerm) || items.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function cancelOrder(orderId) {
+            if (!confirm('Are you sure you want to cancel this order?')) {
+                return;
+            }
+
+            fetch(`/orders/${orderId}/cancel`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Order cancelled successfully', 'success');
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                } else {
+                    showNotification(data.message, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Cancel order error:', error);
+                showNotification('Error cancelling order', 'error');
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 8px;
+                color: white;
+                font-weight: bold;
+                z-index: 10000;
+                background-color: ${type === 'error' ? '#e74c3c' : type === 'warning' ? '#f39c12' : '#27ae60'};
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 4000);
+        }
+    </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Reviews</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Plant Reviews</h1>
+</header>
+<div class="container">
+
+    <div th:if="${successMsg}" class="message success" th:text="${successMsg}"></div>
+    <div th:if="${errorMsg}" class="message error" th:text="${errorMsg}"></div>
+
+    <table>
+        <thead>
+            <tr><th>Plant</th><th>Rating</th><th>Comment</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="review : ${reviews}">
+                <td th:text="${review.plant.name}"></td>
+                <td th:text="${review.rating}"></td>
+                <td th:text="${review.comment}"></td>
+                <td th:text="${#temporals.format(review.reviewDate, 'yyyy-MM-dd HH:mm')}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

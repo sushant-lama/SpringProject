@@ -1,0 +1,53 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+</head>
+<body>
+ <nav th:fragment="navbar" class="container">
+    <div class="row">
+        <div class="col-3">
+        <img th:src="@{/images/QuickPlantslogo.png}" alt="logo" class="mov-logo">
+        </div>
+        <div class="col-9 nav1 align-items-center justify-content-end d-flex flex-row">
+          <div class="nav-lis d-flex flex-row align-items-center">
+            <a class="nav-lis-item" href="Home" style="font-size: 16px; font-weight: 600; color: black;">Home</a>
+            <a class="nav-lis-item" href="ProductL" style="font-size: 16px; font-weight: 600; color: black;">Product</a>
+            <!-- <a class="nav-lis-item" href="Payment" style="font-size: 16px; font-weight: 600; color: black;">Cart</a> -->
+             <!-- Cart Info -->
+            <a href="/cart" class="cart-info">
+                 Cart
+                <span class="cart-count" th:text="${cartItemCount ?: 0}" id="cartCount">0</span>
+            </a>
+            <a class="nav-lis-item" href="#" style="font-size: 16px; font-weight: 600; color: black;">About us</a>
+
+            <span sec:authentication="name"></span>
+
+            <!-- Show Login and Register buttons if the user is NOT logged in -->
+            <div th:unless="${isLoggedIn}">
+                <a th:href="@{/login}">Login</a>
+                <a th:href="@{/register}">Register</a>
+            </div>
+
+            <!-- Show buttons ONLY if the user is logged in -->
+            <div th:if="${isLoggedIn}">
+                <!-- Show Admin Dashboard button ONLY if the user is an admin -->
+                <a  th:href="@{/dashboard}">Dashboard</a>
+                <a  th:href="@{/customer/profile}">Profile</a>
+
+                <!-- The Logout button -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
+          </div>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

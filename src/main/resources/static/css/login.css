@@ -1,0 +1,89 @@
+.btn-primary{
+    color: white;
+    background-color: #62E21D;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 40px;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+.btn-primary:hover{
+  background-color: #48a715;
+}
+.form-control{
+    border-radius: 20px;
+    /* width: 400px; */
+}
+img{
+    margin-top: 0px;
+    width: 100%;
+    height: 620px;
+}
+.fa-brands.fa-facebook.fa-2x{
+  color: #9D1DE2;
+}
+.fa-brands.fa-x-twitter.fa-2x{
+  color:#9D1DE2;
+}
+.fa-brands.fa-google.fa-2x{
+  color:#9D1DE2;
+}
+.fa-brands.fa-instagram.fa-2x{
+  color:#9D1DE2;
+}
+.body{ 
+  font-family: "Poppins" !important;
+}
+
+.paragraph {
+    position: relative;
+    display: inline-block;
+}
+.paragraph:before {
+    content: "";
+    border: 1px solid;
+    position: absolute;
+    width: 100%;
+    top: 12px;
+    left: -100px;
+}
+
+.paragraph:after {
+    content: "";
+    border: 1px solid ;
+    width: 100%;
+    position: absolute;
+    top: 12px;
+    right: -100px;
+}
+
+.alert {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+#exampleInputEmail1::placeholder{
+  color: black;
+}
+
+#exampleInputPassword1::placeholder{
+  color: black;
+}
+
+a{
+  text-decoration: none;
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Order Details</h1>
+</header>
+<div class="container">
+
+    <p><strong>Order ID:</strong> <span th:text="${order.id}"></span></p>
+    <p><strong>Date:</strong> <span th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm')}"></span></p>
+
+    <h3>Plants</h3>
+    <ul>
+        <li th:each="p : ${order.plants}" th:text="${p.name}"></li>
+    </ul>
+
+</div>
+</body>
+</html>

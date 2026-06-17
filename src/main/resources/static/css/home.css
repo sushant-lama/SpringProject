@@ -1,0 +1,459 @@
+.nav-lis a, form{
+margin-left: 32px;
+text-decoration: none;
+}
+.mov-logo{
+position: relative;
+left: -64px;
+}
+
+
+
+
+a{
+text-decoration: none !important;
+/* display: inline-block; */
+}
+.moveable-image{
+height: 400px;
+position: relative;
+top: -30px;
+right: -30px;
+}
+
+
+
+@media (max-width: 1199.98px){
+
+}
+@media (max-width: 991.98px){
+
+}
+@media (max-width: 767.98px){
+
+}
+@media (max-width: 575.98px){
+
+}
+
+
+
+.carousel-control-prev{
+justify-content: flex-start;
+}
+.carousel-control-next{
+justify-content: flex-end;
+}
+
+
+
+.fa-solid.fa-plant-wilt.fa-3x{
+    font-size: 40px;
+    color: #9D1DE2;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.fa-solid.fa-arrow-right.fa-3x{
+  font-size: 40px;
+    color: #9D1DE2;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+.fa-solid.fa-leaf.fa-3x{
+  font-size: 40px;
+    color: #9D1DE2;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+.fa-solid.fa-seedling.fa-3x{
+  font-size: 40px;
+    color: #9D1DE2;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+.fa-solid.fa-tree.fa-3x{
+  font-size: 40px;
+    color: #9D1DE2;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+.fa-solid.fa-group-arrows-rotate.fa-3x{
+  font-size: 40px;
+    color: #9D1DE2;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+.fa-regular.fa-face-laugh-beam.fa-3x{
+  font-size: 40px;
+    color: #9D1DE2;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+
+/* Responsiveness shit */
+
+@media (max-width: 1199.98px){
+.cate-body{
+  height: 300px !important;
+}
+}
+@media (max-width: 991.98px){
+.cate-h{
+  font-size: 28px !important;
+  margin-bottom: 20px !important;
+}
+.cate-body h1{
+  font-size: 22px !important;
+}
+.cate-body p{
+  font-size: 14px !important;
+}
+.cate-body{
+  height: 270px !important;
+}
+.ct-1{
+  margin-top: 0 !important;
+}
+.ct-2{
+  margin-top: 0 !important;
+}
+.fa-solid.fa-arrow-right.fa-3x{
+  font-size: 30px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+.fa-solid.fa-plant-wilt.fa-3x{
+  font-size: 36px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+.fa-solid.fa-leaf.fa-3x{
+  font-size: 36px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+.fa-solid.fa-seedling.fa-3x{
+  font-size: 36px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+.ct-3{
+  margin-top: 25px !important;
+}
+.ct-4{
+  margin-top: 25px !important;
+}
+.fa-solid.fa-tree.fa-3x{
+  font-size: 36px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+.ct-5{
+  margin-top: 25px !important;
+}
+.fa-solid.fa-group-arrows-rotate.fa-3x{
+  font-size: 36px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+.ct-6{
+  margin-top: 25px !important;
+}
+.fa-regular.fa-face-laugh-beam.fa-3x{
+  font-size: 36px !important;
+  margin-bottom: 25px !important;
+  margin-top: 25px !important;
+}
+}
+@media (max-width: 767.98px){
+.cate-h{
+  font-size: 24px !important;
+  margin-bottom: 20px !important;
+}
+.cate-body h1{
+  font-size: 20px !important;
+}
+.cate-body p{
+  font-size: 12px !important;
+}
+.cate-body{
+  height: 210px !important;
+}
+.ct-1{
+  margin-top: 0 !important;
+}
+.ct-2{
+  margin-top: 0 !important;
+}
+.fa-solid.fa-arrow-right.fa-3x{
+  font-size: 25px !important;
+  margin-bottom: 20px !important;
+  margin-top: 20px !important;
+}
+.fa-solid.fa-plant-wilt.fa-3x{
+  font-size: 32px !important;
+  margin-bottom: 20px !important;
+  margin-top: 20px !important;
+}
+.fa-solid.fa-leaf.fa-3x{
+  font-size: 32px !important;
+  margin-bottom: 20px !important;
+  margin-top: 15px !important;
+}
+.fa-solid.fa-seedling.fa-3x{
+  font-size: 32px !important;
+  margin-bottom: 20px !important;
+  margin-top: 20px !important;
+}
+.ct-3{
+  margin-top: 20px !important;
+}
+.ct-4{
+  margin-top: 20px !important;
+}
+.fa-solid.fa-tree.fa-3x{
+  font-size: 32px !important;
+  margin-bottom: 20px !important;
+  margin-top: 20px !important;
+}
+.ct-5{
+  margin-top: 20px !important;
+}
+.fa-solid.fa-group-arrows-rotate.fa-3x{
+  font-size: 32px !important;
+  margin-bottom: 20px !important;
+  margin-top: 20px !important;
+}
+.ct-6{
+  margin-top: 20px !important;
+}
+.fa-regular.fa-face-laugh-beam.fa-3x{
+  font-size: 32px !important;
+  margin-bottom: 20px !important;
+  margin-top: 20px !important;
+}
+}
+@media (max-width: 575.98px){
+.cate-h{
+  font-size: 20px !important;
+  margin-bottom: 30px !important;
+}
+.cate-body h1{
+  font-size: 16px !important;
+}
+.cate-body p{
+  font-size: 9px !important;
+}
+.cate-body{
+  height: 170px !important;
+}
+.ct-1{
+  margin-top: 0 !important;
+}
+.ct-2{
+  margin-top: 0 !important;
+}
+.fa-solid.fa-arrow-right.fa-3x{
+  font-size: 20px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+.fa-solid.fa-plant-wilt.fa-3x{
+  font-size: 28px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+.fa-solid.fa-leaf.fa-3x{
+  font-size: 28px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+.fa-solid.fa-seedling.fa-3x{
+  font-size: 28px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+.ct-3{
+  margin-top: 20px !important;
+}
+.ct-4{
+  margin-top: 20px !important;
+}
+.fa-solid.fa-tree.fa-3x{
+  font-size: 30px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+.ct-5{
+  margin-top: 20px !important;
+}
+.fa-solid.fa-group-arrows-rotate.fa-3x{
+  font-size: 28px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+.ct-6{
+  margin-top: 20px !important;
+}
+.fa-regular.fa-face-laugh-beam.fa-3x{
+  font-size: 28px !important;
+  margin-bottom: 15px !important;
+  margin-top: 15px !important;
+}
+}
+
+
+
+/* .card-title{
+font-weight: 700;
+font-size: 22px;
+} */
+.crd-1{
+border: 1px solid black;
+border-radius: 20px;
+}
+.crd-2{
+border: 1px solid black;
+border-radius: 20px;
+}
+
+
+
+
+@media (max-width: 991.98px){
+.card-b p{
+  font-size: 13px !important;
+}
+.test-h h1{
+  font-size: 32px !important;
+}
+}
+@media (max-width: 767.98px) {
+.card-b p{
+  font-size: 11px !important;
+}
+.test-h h1{
+  font-size: 28px !important;
+}
+.crd-1{
+  height: 138px !important;
+}
+.crd-2{
+  height: 138px !important;
+}
+}
+@media (max-width: 575.98px) {
+.crd-2{
+  margin-top: 30px;
+}
+.test-h h1{
+  font-size: 22px !important;
+}
+.test-w{
+  width: 77% !important;
+}
+.crd-1{
+  height: 120px !important;
+}
+.crd-2{
+  height: 120px !important;
+}
+}
+    
+    
+footer { 
+    color: black; 
+    padding: 30px 0; 
+} 
+
+.footer-links a { 
+    color: black; 
+    text-decoration: none; 
+    margin-right: 15px; 
+    transition: color 0.3s ease; 
+} 
+
+.footer-links a:hover { 
+    color: #9D1DE2; 
+} 
+
+body{
+    font-family: 'Poppins' !important;
+}
+
+.col-md-3 p{
+    font-size: 14px;
+    font-weight: 500;
+    text-align: justify;
+}
+
+.list-unstyled{
+    font-size: 14px;
+    font-weight: 500;
+    text-align: justify;
+}
+
+
+
+
+
+
+@media (max-width: 1199.98px){
+
+}
+@media (max-width: 991.98px){
+  
+}
+@media (max-width: 767.98px){
+  
+}
+@media (max-width: 575.98px){
+  .footer{
+    padding: 15px 0 !important;
+    margin-top: 30px !important;
+  }
+  .fot-h h2{
+    font-size: 12px !important;
+  }
+  .fot-abo h5{
+    font-size: 10px !important;
+  }
+  .fot-abo p{
+    font-size: 8px !important;
+  }
+  .fot-con h5{
+    font-size: 10px !important;
+  }
+  .fot-con .list-unstyled{
+    font-size: 8px !important;
+  }
+  .fot-fol h5{
+    font-size: 10px !important;
+  }
+  .fab.fa-facebook.fa-2x{
+    font-size: 12px !important;
+  }
+  .fa-brands.fa-x-twitter.fa-2x{
+    font-size: 12px !important;
+  }
+  .fab.fa-instagram.fa-2x{
+    font-size: 12px !important;
+  }
+  .fab.fa-linkedin.fa-2x{
+    font-size: 12px !important;
+  }
+  .footer-links a{
+    margin-right: 2px !important;
+  }
+  .fot-bot p{
+    font-size: 8px !important;
+  }
+  .footer-links{
+    font-size: 8px !important;
+    margin-bottom: 0px !important;
+  }
+  .text-end{
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,321 @@
+<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Quick Plants</title>
+        <link rel="stylesheet" th:href="@{/css/home.css}">
+        <!-- <link rel="stylesheet" th:href="@{/css/navbar.css}"> -->
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+        <!-- Font Awesome -->
+        <script src="https://kit.fontawesome.com/3b1d275a96.js" crossorigin="anonymous"></script>
+      </head>
+    
+      <body style="font-family: 'Poppins';">
+    
+     <!-- Navigation Bar -->
+     <div th:replace="navbar :: navbar"></div>
+    
+        <!-- Header Section -->
+        <header class="container">
+            <div class="row">
+                <div class="col-7">
+                    <h1 style="font-size: 58px; font-weight: 700; margin-top: 50px;">Blooms Delivered,<br> Smiles Guaranteed!</h1>
+                    <p style="font-size: 18px; font-weight: 400; margin-bottom: 0px; margin-top: 30px">We believe in the power of flowers to convey<br>love, joy and heartfelt sentiments.</p>
+                    <div style="margin-top: 50px;">
+                      <a href="admin" style="color: white; padding: 12px 24px; border-radius: 20px; background-color: #62E21D; font-size: 20px; font-weight: 600;">Shop Now</a>
+                    </div>
+                </div>
+                <div class="col-5 d-flex flex-row">
+                    <img src="images/flower_png-removebg.png" alt="flower image" class="moveable-image">
+                </div>
+            </div>
+        </header>
+
+        <!-- Features Section -->
+         <!-- #D5FFBE -->
+        <div class="container d-flex d-row" style="justify-content: space-between; margin-bottom: 0px; margin-top: 14px;">
+            <div class="d-flex flex-row" style="border:1px solid black; padding: 6px 24px; border-radius: 20px; align-items: center;">
+                <!-- <i class="fa-solid fa-truck fa-2x" style="color: #9D1DE2; font-size: 26px;"></i> -->
+                <img src="images/fast-delivery.png" style="height: 40px; width: 40px; position: relative; top: -3px;">
+                <a class="fea-text" style="margin-left: 10px; font-size: 16px; font-weight: 500; color: black;">On Time Delivery</a>
+            </div>
+            <div class="d-flex flex-row" style="border:1px solid black; border-radius: 20px; padding: 0px 24px; align-items: center;">
+                <!-- <i class="fa-solid fa-money-bill-1 fa-2x" style="color: #9D1DE2; font-size: 26px;"></i> -->
+                 <img src="images/cash-on-delivery.png" style="height: 35px; width: 40px; position: relative;">
+                <a class="fea-text" style="margin-left: 10px; font-size: 16px; font-weight: 500; color: black;">Cash on Delivery</a>
+            </div>
+            <div class="d-flex flex-row" style="border:1px solid black; border-radius: 20px; padding: 0px 24px; align-items: center;">
+                <!-- <i class="fa-solid fa-plant-wilt fa-2x" style="color: #9D1DE2; font-size: 26px;"></i> -->
+                 <img src="images/cherry-blossom.png" style="height: 36px; width: 40px; position: relative; top: -0px;">
+                <a class="fea-text" style="margin-left: 10px; font-size: 16px; font-weight: 500; color: black;">Fresh Flowers</a>
+            </div>
+            <div class="d-flex flex-row" style="border:1px solid black; border-radius: 20px; padding: 0px 24px; align-items: center;">
+                <!-- <i class="fa-solid fa-face-smile fa-2x" style="color: #9D1DE2; font-size: 26px;"></i> -->
+                 <img src="images/happy-face.png" style="height: 40px; width: 40px; position: relative; top: -3px;">
+                <a class="fea-text" style="margin-left: 10px; font-size: 16px; font-weight: 500; color: black;">Customer Satisfaction</a>
+            </div>
+        </div>
+    
+        <!-- 2nd Page -->
+    
+        <!-- <h1 style=" margin-top: 30px; color: #62E21D; font-weight: 700; text-align: center; font-size: 24px;">Top Spring Flowers</h1> -->
+    
+        <div class="container" style="margin-top: 100px;">
+            <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
+                <div class="carousel-indicators">
+                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                  <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+    
+                <div class="carousel-inner">
+    
+                  <div class="carousel-item active" style="height: 350px;">
+                      <div class="row">
+                        <div class="col-7 g-0" style="background-color: #62E21D;">
+                                <h4 style="margin-top: 65px; color: white; margin-left: 120px; font-size: 40px;">Fresh spring flowers</h4>
+                                <p style="margin-top: 30px; margin-left: 120px; font-size:18px; font-weight: 400; color: white; margin-bottom: 0px;">
+                                  Celebrate the season of new growth with bright blooms<br>for your  favorite person.
+                                </p>
+                                <button type="button" class="btn btn-primary" style=" margin-top: 40px; margin-left: 120px; border-radius: 20px; background-color: #9D1DE2; border: none;padding: 12px 24px;">Shop Now</button>
+                        </div>
+                        <div class="col-5 g-0">
+                            <img src="images/rosecarousel.jpg" class="d-block w-100" alt="rose plant" style="height: 350px;">
+                        </div>
+                      </div>
+                  </div>
+    <!-- class="d-block w-100" style="object-fit: cover;" -->
+                  <div class="carousel-item">
+                    <div class="row">
+                      <div class="col-7 g-0" style="background-color: #62E21D; height: 350px;">
+                              <h4 style="margin-top: 65px; color: white; margin-left: 120px; font-size: 40px;">Great Discounts!</h4>
+                              <p style="margin-top: 30px; margin-left: 120px; font-size:18px; font-weight: 400; color: white; margin-bottom: 0px;">
+                                Celebrate the season of new growth with bright blooms<br>for your  favorite person.
+                              </p>
+                              <button type="button" class="btn btn-primary" style=" margin-top: 40px; margin-left: 120px; border-radius: 20px; background-color: #9D1DE2; border: none;padding: 12px 24px;">Shop Now</button>
+                      </div>
+                      <div class="col-5 g-0">
+                          <img src="images/sunflowercarousel.jpg" class="d-block w-100" alt="Sunflower plant" style="height: 350px; object-fit: cover;">
+                      </div>
+                    </div>
+                  </div>
+    
+                  <div class="carousel-item">
+                    <div class="row">
+                      <div class="col-7 g-0" style="background-color: #62E21D; height: 350px;">
+                              <h4 style="margin-top: 65px; color: white; margin-left: 120px; font-size: 40px;">Top deals for you!</h4>
+                              <p style="margin-top: 30px; margin-left: 120px; font-size:18px; font-weight: 400; color: white; margin-bottom: 0px;">
+                                Celebrate the season of new growth with bright blooms<br>for your  favorite person.
+                              </p>
+                              <button type="button" class="btn btn-primary" style=" margin-top: 40px; margin-left: 120px; border-radius: 20px; background-color: #9D1DE2; border: none;padding: 12px 24px;">Shop Now</button>
+                      </div>
+                      <div class="col-5 g-0">
+                          <img src="images/daffodilcarousel.jpg" class="d-block w-100" alt="daffodil plant" style="height: 350px; object-fit: cover;">
+                      </div>
+                    </div>
+                  </div>
+    
+                </div>
+        
+    
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+        
+            </div>
+        </div>
+    
+
+        <!-- 3rd Section -->
+        <div class="container" id="category123">
+            <h1 class="cate-h" style="font-size: 36px; margin-bottom: 20px; margin-top: 100px; font-weight: 600;">Explore by category</h1>
+            <!-- First Row -->
+            <!-- Mistake: width: 28%; -->
+             
+            <!-- 1 -->
+            <div class="row" style="justify-content: space-between;">
+              <div class="col-lg-4 col-md-6 col-sm-6 col-6">
+                <div class="ct-1" style="border: 1px solid; border-radius: 20px; margin-top: 25px;">
+                    <div class="cate-body" style="margin-left: 30px; margin-right: 30px;">
+                        <!-- <i class="fa-solid fa-plant-wilt fa-3x"></i> -->
+                        <img src="images/flower.png" style="height: 40px; width: 40px; margin-top: 30px; margin-bottom: 30px;">
+                        <h1 style="font-size: 22px; font-weight: 700;">Flowers</h1>
+                        <p style="font-size: 14px; font-weight: 600; margin-bottom: 0;">Get the most beautiful flowers for your garden.</p>
+                        <a href="/buytest">
+                            <i class="fa-solid fa-arrow-right fa-3x"></i>
+                        </a>
+                    </div>
+                </div>
+              </div>
+              <!-- 2 -->
+              <div class="col-lg-4 col-md-6 col-sm-6 col-6">
+                <div class="ct-2" style="border: 1px solid; border-radius: 20px; margin-top: 25px;">
+                    <div class="cate-body" style="margin-left: 30px; margin-right: 30px">
+                        <!-- <i class="fa-solid fa-leaf fa-3x"></i> -->
+                         <img src="images/green-tea.png" style="height: 42px; width: 40px; margin-top: 30px; margin-bottom: 30px;">
+                        <h1 style="font-size: 22px; font-weight: 700;">Plants</h1>
+                        <p style="font-size: 14px; font-weight: 600; margin-bottom: 0;">Get indoor and outdoor plants for your house and office.</p>
+                        <a href="#">
+                        <i class="fa-solid fa-arrow-right fa-3x"></i>
+                        </a>
+                    </div>
+                </div>
+              </div>
+              <!-- 3 -->
+              <div class="col-lg-4 col-md-6 col-sm-6 col-6">
+                <div class="ct-3" style="border: 1px solid; border-radius: 20px; margin-top: 25px;">
+                    <div class="cate-body" style="margin-left: 30px; margin-right: 30px;">
+                        <!-- <i class="fa-solid fa-seedling fa-3x"></i> -->
+                         <img src="images/seed.png" style="height: 42px; width: 40px; margin-top: 30px; margin-bottom: 30px;">
+                        <h1 style="font-size: 22px; font-weight: 700;">Seeds</h1>
+                        <p style="font-size: 14px; font-weight: 600; margin-bottom: 0;">Get the most quality seeds of flowers and trees.</p>
+                        <a href="#">
+                            <i class="fa-solid fa-arrow-right fa-3x"></i>
+                        </a>
+                    </div>
+                </div>
+              </div>
+              <!-- 4 -->
+               <div class="col-lg-4 col-md-6 col-sm-6 col-6">
+                 <div class="ct-4" style="border: 1px solid; border-radius: 20px; margin-top: 25px;">
+                   <div class="cate-body" style="margin-left: 30px; margin-right: 30px;">
+                       <!-- <i class="fa-solid fa-tree fa-3x"></i> -->
+                        <img src="images/tree.png" style="height: 40px; width: 44px; margin-top: 30px; margin-bottom: 30px;">
+                       <h1 style="font-size: 22px; font-weight: 700;">Trees</h1>
+                       <p style="font-size: 14px; font-weight: 600;">Plant your favorite tree to be your long companion.</p>
+                       <a href="#">
+                           <i class="fa-solid fa-arrow-right fa-3x"></i>
+                       </a>
+                   </div>
+               </div>
+               </div>
+              <!-- 5 -->
+               <div class="col-lg-4 col-md-6 col-sm-6 col-6">
+                 <div class="ct-5" style="border: 1px solid; border-radius: 20px; margin-top: 25px;">
+                     <div class="cate-body" style="margin-left: 30px; margin-right: 30px;">
+                         <!-- <i class="fa-solid fa-group-arrows-rotate fa-3x"></i> -->
+                          <img src="images/flower-bouquet.png" style="height: 40px; width: 40px; margin-top: 30px; margin-bottom: 30px;">
+                         <h1 style="font-size: 22px; font-weight: 700;">Bouquets</h1>
+                         <p style="font-size: 14px; font-weight: 600;">Gift your favorite person bouquet to make special.</p>
+                         <a href="#">
+                             <i class="fa-solid fa-arrow-right fa-3x"></i>
+                         </a>
+                     </div>
+                 </div>
+               </div>
+              <!-- 6 -->
+              <div class="col-lg-4 col-md-6 col-sm-6 col-6">
+                <div class="ct-6" style="border: 1px solid; border-radius: 20px; margin-top: 25px;">
+                    <div class="cate-body" style="margin-left: 30px; margin-right: 30px; height: 292px;">
+                        <!-- <i class="fa-regular fa-face-laugh-beam fa-3x"></i> -->
+                         <img src="images/fireworks.png" style="height: 40px; width: 40px; margin-top: 30px; margin-bottom: 30px;">
+                        <h1 style="font-size: 22px; font-weight: 700;">Occassions</h1>
+                        <p style="font-size: 14px; font-weight: 600;">Get special discounts on special days.</p>
+                        <a href="#">
+                            <i class="fa-solid fa-arrow-right fa-3x"></i>
+                        </a>
+                    </div>
+                </div>
+              </div> 
+            </div>
+        </div>
+    
+        <!-- 4th Page (Testimonial Section) -->
+    
+        <div class="container test-h" style="margin-top: 100px;">
+            <h1 style="font-size: 40px; margin-bottom: 0px; font-weight: 600;">See what our customers<br>say about us</h1>
+            <!-- <h1 style="font-size: 2.5rem; margin-bottom: 0px;">say about us</h1> -->
+        </div>
+    
+        <!-- position: absolute; -->
+        <div class="container" style="margin-top: 30px;">
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-12 test-w">
+                  <div class="crd-1" style="height: 200px; position: relative; padding: 1.3rem 1.6rem;">
+                      <div class="card-b">
+                          <p style="font-size: 16px;">"Fantastic service! The team was professional and attentive to our needs. The product quality exceeded our expectations. Highly recommend!" </p>
+                        <div style="position: relative; bottom: -20px;">
+                          <div class="d-flex flex-row" style="align-items: center;">
+                            <img src="images/user.png" style="height: 40px; width: 40px;">
+                            <h5 style="font-size: 16px; font-weight: 600; margin-left: 10px;">Sushant Lama</h5>
+                          </div>
+                          <div style="margin-left: 48px; position: relative; top:-14px;">
+                            <i class="fa-solid fa-star" style="color: yellow;"></i>
+                            <i class="fa-solid fa-star" style="color: yellow;"></i>
+                            <i class="fa-solid fa-star" style="color: yellow;"></i>
+                            <i class="fa-solid fa-star" style="color: yellow;"></i>
+                            <i class="fa-solid fa-star" style="color: yellow;"></i>
+                          </div>
+                        </div>  
+                      </div>
+                    </div>
+                </div>
+                <!-- margin-top: 40px; -->
+                <div class="col-md-6 col-sm-6 col-12 test-w">
+                  <div class="crd-2" style="height: 200px; position: relative; padding: 1.3rem 1.6rem;">
+                    <div class="card-b">
+                        <p style="font-size: 16px;">"Feel free to adjust any details to better suit your specific context. The flowers are great and the seeds are of high quality. I really had a great time shopping from this website."</p>
+                      <div style="position: relative; bottom: -20px;">
+                        <div class="d-flex flex-row" style="align-items: center;">
+                          <img src="images/user.png" style="height: 40px; width: 40px;">
+                          <h5 style="font-size: 16px; font-weight: 600; margin-left: 10px;">Ramesh Silwal</h5>
+                        </div>
+                        <div style="margin-left: 48px; position: relative; top:-14px;">
+                        <i class="fa-solid fa-star" style="color: yellow;"></i>
+                        <i class="fa-solid fa-star" style="color: yellow;"></i>
+                        <i class="fa-solid fa-star" style="color: yellow;"></i>
+                        <i class="fa-solid fa-star" style="color: yellow;"></i>
+                        <i class="fa-solid fa-star"></i>
+                        </div>
+                      </div>  
+                    </div>
+                  </div>
+                </div>
+                
+            </div>
+        </div>
+
+
+        <!-- 5th Section (Footer Section) -->
+        <div th:replace="footer :: footer"></div>
+
+        <script>
+          function updateNavbarCart() {
+          fetch('/cart/count')
+                  .then(res => res.json())
+                  .then(count => {
+                      const cartCount = document.getElementById('cartCount');
+                      if (cartCount) cartCount.textContent = count;
+                  });
+          }
+
+          // initial load
+          document.addEventListener('DOMContentLoaded', updateNavbarCart);
+
+          // back/forward navigation
+          window.addEventListener('pageshow', (event) => {
+              if (event.persisted) {   // page is from bfcache
+                  updateNavbarCart();
+              }
+          });
+        </script>
+
+    
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+      </body>
+
+    </html>    

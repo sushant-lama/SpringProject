@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+
+    <style>
+        /* Main Content Styles */
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            width: calc(100% - 250px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 24px;
+            color: #62E21D;
+            font-weight: bold;
+        }
+
+        .table-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .notifications {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .notification {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease-out;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .modal {
+          display: none; 
+          position: fixed;
+          z-index: 1000;
+          left: 0; top: 0;
+          width: 100%; height: 100%;
+          background: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+              background: white;
+              margin: 10% auto;
+              padding: 32px 24px;
+              border-radius: 12px;
+              width: 100%;
+              max-width: 420px;
+              box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+        }
+
+        .close {
+          float: right;
+          font-size: 20px;
+          cursor: pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard Overview</h1>
+            <div class="user-info">
+                Welcome,<span sec:authentication="name"></span> <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+         <!-- show from the database -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p th:text="${totalCustomers}">3</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p th:text="${orders}">89</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p th:text="${count}">45</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h2>Orders</h2>
+        <button class="btn btn-add" style="margin-top: 10px;">
+          <a href="/admin/dashboard/viewOrders" style="text-decoration: none; color: white; font-weight: 600;">
+            <i class="fas fa-plus"></i>View All Orders 
+          </a>
+        </button>
+        <!-- <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#PN1245</td>
+                    <td>John Doe</td>
+                    <td>2023-08-15</td>
+                    <td>Delivered</td>
+                    <td>Rs 2,499</td>
+                    <td>
+                        <button class="btn btn-edit">Edit</button>
+                        <button class="btn btn-delete">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table> -->
+    </div>
+
+
+    <h2>Product Management</h2>
+    <button class="btn btn-add" style="margin-top: 10px;">
+      <a href="/admin/addPlant" style="text-decoration: none; color: white; font-weight: 600;">
+        <i class="fas fa-plus"></i> Add New Product
+      </a>
+    </button>
+
+    <table id="product-table-body" border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Plant ID</th>
+                <th>Plant Name</th>
+                <th>Price</th>
+                <th>Current Stock</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th>Restock Quantity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="plant : ${plants}">
+                <td th:text="${plant.id}">1</td>
+                <td th:text="${plant.name}">Monstera</td>
+                <td th:text="${plant.price}">200</td>
+                <td th:id="'stock-' + ${plant.id}" th:text="${plant.stock}">10</td>
+                <td th:text="${plant.description}">Monstera</td>
+                <td><img th:src="${plant.image}" alt="Plant Image" style="height: 100px; width:auto;"/></td>
+                <td>
+                    <input type="number" min="1"
+                           th:attr="id='restockQty-' + ${plant.id}">
+                </td>
+                <td>
+                    <button type="button" th:attr="onclick=|handleRestock(${plant.id})|">
+                        Restock
+                    </button>
+                    <button class="edit-btn" th:attr="data-id=${plant.id}" type="button">
+                        Edit
+                    </button>
+                    <button class="delete-btn" th:attr="data-id=${plant.id}" type="button">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Edit Product -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Product</h2>
+            <form id="editForm" enctype="multipart/form-data">
+                    <input type="hidden" id="edit-id" name="id">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%;">
+                        <div style="display: flex; flex-direction: column;">
+                            <label for="edit-name">Name</label>
+                            <input type="text" id="edit-name" name="name" required>
+                        </div>
+                        <div style="display: flex; flex-direction: column;">
+                            <label for="edit-price">Price</label>
+                            <input type="number" id="edit-price" name="price" step="0.01" required>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; display: flex; flex-direction: column;">
+                        <label for="edit-description">Description</label>
+                        <textarea id="edit-description" name="description" required></textarea>
+                    </div>
+                    <div style="margin-top: 16px; display: flex; flex-direction: column;">
+                        <label for="edit-image">Image</label>
+                        <input type="file" id="edit-image" name="image">
+                    </div>
+                    <div style="margin-top: 24px; display: flex; justify-content: center;">
+                        <button type="submit">Save Changes</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="notifications" id="notifications"></div>
+
+    <script>
+        let websocket = null;
+        let isConnected = false;
+
+        // Initialize WebSocket connection
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const host = window.location.host;
+            const wsUrl = `${protocol}//${host}/stock-updates`;
+
+            websocket = new WebSocket(wsUrl);
+
+            websocket.onopen = function() {
+                isConnected = true;
+                console.log('WebSocket connected (Admin)');
+            };
+
+            websocket.onmessage = function(event) {
+                // const message = JSON.parse(event.data);
+                let message = JSON.parse(event.data);
+                handleStockUpdate(message);
+            };
+
+            websocket.onclose = function() {
+                isConnected = false;
+                console.log('WebSocket closed, attempting to reconnect...');
+                setTimeout(connectWebSocket, 3000);
+            };
+
+            websocket.onerror = function(event) {
+                console.error('WebSocket error:', event);
+            };
+        }
+
+        // Handle stock update messages (from server)
+        function handleStockUpdate(message) {
+            // if (!message || !message.plantId) return;
+            if (!message) return;
+
+            // const stockCell = document.querySelector(
+            //     `tr td:first-child:contains('${message.plantId}')`
+            // ); // naive way (we'll improve below)\
+
+            // console.log(message);
+            // console.log(message.type);
+
+            //Mitho Mitho Mitho
+            if(message.type === "BACK_IN_STOCK" || message.type === "STOCK_INCREASED") {
+                // Better: use an id for the stock column
+                const stockElement = document.getElementById(`stock-${message.plantId}`);
+                if (stockElement) {
+                    stockElement.textContent = message.newStock;
+                }
+
+                console.log(`Updated stock for ${message.plantName}: ${message.newStock}`);
+
+                showNotification(message);
+            }
+
+            if(message.type === "NEWPLANT_ADDED") {
+                const tableBody = document.getElementById("product-table-body");
+                const plantCount = document.querySelector(`.stat-card p`);
+                plantCount.textContent = parseInt(plantCount.textContent) + 1;
+
+                console.log(message);
+
+                // create row
+                const newRow = document.createElement("tr");
+                newRow.innerHTML = `
+                    <td>${message.id}</td>
+                    <td>${message.name}</td>
+                    <td>${message.price}</td>
+                    <td id="stock-${message.id}">${message.stock}</td>
+                    <td>${message.description}</td>
+                    <td><img src="${message.image}" alt="Plant Image" style="height: 100px; width:auto;"/></td>
+                    <td>
+                        <input type="number" min="1" id="restockQty-${message.id}">
+                    </td>
+                    <td>
+                        <button type="button" onclick="handleRestock(${message.id})">
+                            Restock
+                        </button>
+                        <button class="edit-btn" data-id="${message.id}" type="button">
+                            Edit
+                        </button>
+                        <button class="delete-btn" data-id="${message.id}" type="button">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                // append row
+                tableBody.appendChild(newRow);
+
+                showNotification(message);
+            }
+
+            if(message.type === "PRODUCT_EDITED") {
+                const row = document.querySelector(`button[data-id='${message.id}']`).closest("tr");
+                if(row) {
+                    row.cells[1].textContent = message.name;
+                    row.cells[2].textContent = message.price;
+                    row.cells[4].textContent = message.description;
+                    // Optionally update image if needed
+                    row.cells[5].innerHTML = `<img src="${message.image}" alt="Plant Image" style="height: 100px; width:auto;"/>`;
+                }
+
+                showNotification(message);
+            }
+
+            if(message.type === "PRODUCT_DELETED") {
+                const row = document.querySelector(`button[data-id='${message.id}']`).closest("tr");
+                if(row) {
+                    row.parentNode.removeChild(row);
+                }
+
+                const plantCount = document.querySelector(`.stat-card p`);
+                plantCount.textContent = parseInt(plantCount.textContent) - 1;
+
+                showNotification(message);
+            }
+
+        }
+
+        function showNotification(message) {
+            const notificationsContainer = document.getElementById('notifications');
+            const notification = document.createElement('div');
+            
+            // notification.className = `notification ${message.type.toLowerCase().replace('_', '-')}`;
+            notification.className = `notification`;
+            notification.innerHTML = `
+                <strong>${message.name}</strong><br>
+                ${message.message}<br>
+            `;
+            
+            notificationsContainer.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+
+        function handleRestock(plantId) {
+            const qtyInput = document.getElementById(`restockQty-${plantId}`);
+            const quantity = qtyInput.value;
+
+            if (!quantity || quantity <= 0) {
+                alert("Please enter a valid quantity to restock.");
+                return;
+            }
+
+            restockPlant(plantId, quantity);
+
+            // Clear the input after restocking
+            qtyInput.value = "";
+        }
+
+        function restockPlant(plantId, quantity) {
+            if (!isConnected) {
+                alert('Not connected to live updates');
+                return;
+            }
+
+            fetch(`/api/plants/${plantId}/restock?quantity=${quantity}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(`Restocked Plant ID ${plantId} by ${quantity}.`);
+                // alert(data.message); // "Plant restocked successfully"
+            })
+            .catch(error => {
+                console.error('Restock error:', error);
+                // alert('Restock failed');
+            });
+        }
+
+        // Open modal and pre-fill fields
+        document.addEventListener("click", function(e) {
+            if (e.target.classList.contains("edit-btn")) {
+                const modal = document.getElementById("editModal");
+                modal.style.display = "block";
+
+                // Prefill form values
+                fetch(`/plants/${e.target.dataset.id}`)
+                .then(res => res.json())
+                .then(product => {
+                    console.log("This is working!!");
+                    console.log(product);
+                    if(product == null) {
+                        console.log("lol! its not returning an object at all")
+                    }
+                    document.getElementById("edit-id").value = product.id;
+                    document.getElementById("edit-name").value = product.name;
+                    document.getElementById("edit-price").value = product.price;
+                    document.getElementById("edit-description").value = product.description;
+                });
+            }
+
+            // Close modal when clicking X
+            document.querySelector(".close").onclick = function() {
+                document.getElementById("editModal").style.display = "none";
+            };
+
+            // Close modal if clicking outside content
+            window.onclick = function(e) {
+                const modal = document.getElementById("editModal");
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                }
+            };
+            
+        });
+
+        // Handle edit form submit
+        document.getElementById("editForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            fetch("/admin/edit", {
+                method: "POST",
+                body: formData
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Error updating product");
+                return res.json();
+            })
+            .then(data => {
+                //We don't need to send this aleart as we have notifation set up 
+                // alert("Product updated successfully!");
+
+                // Update table row dynamically
+                // const row = document.querySelector(`button[data-id='${data.id}']`).closest("tr");
+                // row.cells[1].textContent = data.name;
+                // row.cells[2].textContent = data.price;
+                // row.cells[3].textContent = data.description;
+
+                document.getElementById("editModal").style.display = "none";
+            })
+            .catch(err => alert(err));
+        });
+
+        // Handle delete clicks
+        document.addEventListener("click", function(e) {
+            if (e.target.classList.contains("delete-btn")) {
+                const productId = e.target.dataset.id;
+
+                if (!confirm("Are you sure you want to delete this product?")) {
+                    return;
+                }
+
+                fetch(`/delete/${productId}`, {
+                    method: "DELETE"
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error("Error deleting product");
+
+                    // Remove row from table; this will be fast but it will ususally be handled by websocket update; doesnot matter
+                    // const row = e.target.closest("tr");
+                    // row.remove();
+
+                    // alert("Product deleted successfully!");
+                })
+                .catch(err => alert(err));
+            }
+        });
+
+        // Run on page load
+        window.addEventListener('load', function() {
+            connectWebSocket();
+        });
+
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                // Page was loaded from cache, force reload
+                window.location.reload();
+            }
+        });
+
+    </script>
+</body>
+</html>

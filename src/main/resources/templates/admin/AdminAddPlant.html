@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: white;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #62E21D;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        button {
+            background: #62E21D;
+            font-weight: 600;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Add New Product</h1>
+        <div class="success-message" id="successMessage">
+            Product added successfully!
+        </div>
+        <form id="productForm" method="POST" action="/admin/add" enctype="multipart/form-data">
+            <div class="two-column">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required name="name">
+                </div>
+                
+                <!-- <div class="form-group">
+                    <label for="productId">Product Id</label>
+                    <input type="number" id="productId" required name="productId">
+                </div> -->
+            </div>
+
+            <div class="two-column">
+                <div class="form-group">
+                    <label for="price">Price (Rs)</label>
+                    <input type="number" id="price" step="0.01" required name="price">
+                </div>
+                
+                <div class="form-group">
+                    <label for="stock">Stock Quantity</label>
+                    <input type="number" id="stock" required name="stock">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Product Description</label>
+                <textarea id="description" required name="description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="productName">Image</label>
+                <input type="file" id="imageAdd" required name="image">
+            </div>
+
+            <div class="button-group">
+                <button type="submit">
+                    Add Product
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let websocket = null;
+        let isConnected = false;
+
+        // Initialize WebSocket connection
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const host = window.location.host;
+            const wsUrl = `${protocol}//${host}/stock-updates`;
+
+            websocket = new WebSocket(wsUrl);
+
+            websocket.onopen = function() {
+                isConnected = true;
+                console.log('WebSocket connected (Admin)');
+            };
+
+            websocket.onmessage = function(event) {
+                const message = JSON.parse(event.data);
+                handleStockUpdate(message);
+            };
+
+            websocket.onclose = function() {
+                isConnected = false;
+                console.log('WebSocket closed, attempting to reconnect...');
+                setTimeout(connectWebSocket, 3000);
+            };
+
+            websocket.onerror = function(event) {
+                console.error('WebSocket error:', event);
+            };
+        }
+
+        // // Handle stock update messages (from server)
+        // function handleStockUpdate(message) {
+        //     if (!message || !message.plantId) return;
+
+        //     const stockElement = document.getElementById(`stock-${message.plantId}`);
+        //     if (stockElement) {
+        //         stockElement.textContent = message.newStock;
+        //     }
+
+        //     console.log(`Updated stock for ${message.plantName}: ${message.newStock}`);
+        // }
+
+
+        document.addEventListener("DOMContentLoaded", function() {
+        const form = document.getElementById('productForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent page reload
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.isSuccess) {
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 3000);
+                    form.reset();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+    });
+
+    window.addEventListener('load', function() {
+        connectWebSocket();
+    });
+
+    </script>
+</body>
+</html>
